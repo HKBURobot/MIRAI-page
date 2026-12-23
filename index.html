@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030908">
+<title>MIRAI — Think Like Doctor Strange: Marginalizing over Imagined Futures in Latent World-Action Models</title>
+<meta name="description" content="How can a robot pick an action when its prediction might be wrong? Explore MIRAI, a world-action model that compares several imagined futures.">
+<meta name="citation_title" content="Think Like Doctor Strange: Marginalizing over Imagined Futures in Latent World-Action Models">
+<meta name="citation_author" content="Jiayi Zhou">
+<meta name="citation_author" content="Zuntao Liu">
+<meta name="citation_author" content="Xiuying Wang">
+<meta name="citation_author" content="Sifeng Shang">
+<meta name="citation_author" content="Chenyu Lin">
+<meta name="citation_author" content="Kaiyang Zhou">
+<meta name="citation_publication_date" content="2026/12/10">
+<meta name="citation_arxiv_id" content="2612.16972">
+<meta name="citation_doi" content="10.48550/arXiv.2612.16972">
+<link rel="canonical" href="https://hkburobot.github.io/MIRAI-page/">
+<meta name="citation_pdf_url" content="https://hkburobot.github.io/MIRAI-page/assets/MIRAI.pdf">
+<meta property="og:url" content="https://hkburobot.github.io/MIRAI-page/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="MIRAI · Think Like Doctor Strange">
+<meta property="og:description" content="See how a robot imagines several possible futures before it moves.">
+<meta property="og:image" content="https://hkburobot.github.io/MIRAI-page/assets/piper-futures.webp">
+<meta property="og:image:alt" content="An AgileX PiPER grips a red apple, with two possible motions behind it.">
+<link rel="icon" href="assets/mirai.svg" type="image/svg+xml">
+<script>
+(() => {
+  let theme = 'night';
+  try { if (localStorage.getItem('mirai-theme') === 'day') theme = 'day'; } catch {}
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content = theme === 'day' ? '#fbfdfc' : '#030908';
+  const poster = document.createElement('link');
+  poster.rel = 'preload';
+  poster.as = 'image';
+  poster.href = 'assets/hero/' + theme + '.webp?v=8';
+  document.head.append(poster);
+})();
+</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lighting.css?v=11">
+<script src="main.js?v=9" defer></script>
+<script src="hero.js?v=8" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" width="0" height="0" aria-hidden="true"><defs><symbol viewBox="0 0 24 24" id="i-play"><path d="M6 4.5a1 1 0 0 1 1.53-.85l12 7.5a1 1 0 0 1 0 1.7l-12 7.5A1 1 0 0 1 6 19.5z" fill="currentColor" stroke="none"/></symbol><symbol viewBox="0 0 24 24" id="i-pause"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none"/></symbol><symbol viewBox="0 0 24 24" id="i-file"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 12h8M8 16h6"/></symbol><symbol viewBox="0 0 24 24" id="i-quote"><path d="M4 6h6v6c0 3.7-2 5.5-5.5 6.5M14 6h6v6c0 3.7-2 5.5-5.5 6.5M4 6v6h6M14 6v6h6" stroke-width="2.2"/></symbol><symbol viewBox="0 0 24 24" id="i-close"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol viewBox="0 0 24 24" id="i-plus"><path d="M5 12h14M12 5v14"/></symbol><symbol viewBox="0 0 24 24" id="i-copy"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2"/><path d="M15.5 8.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h3.5"/></symbol><symbol viewBox="0 0 24 24" id="i-check"><path d="m4 12 5 5L20 6"/></symbol><symbol viewBox="0 0 24 24" id="i-layers"><path d="M2.5 7 12 2.5 21.5 7 12 11.5 2.5 7ZM2.5 12 12 16.5 21.5 12M2.5 17 12 21.5 21.5 17"/></symbol><symbol viewBox="0 0 24 24" id="i-reset"><path d="M3 12a9 9 0 1 1 3.2 6.9M3 5v7h7"/></symbol><symbol viewBox="0 0 24 24" id="i-menu"><path d="M3 8h18M3 16h18"/></symbol><symbol viewBox="0 0 24 24" id="i-expand"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol><symbol viewBox="0 0 24 24" id="i-eye"><path d="M1.8 12s3.9-7 10.2-7 10.2 7 10.2 7-3.9 7-10.2 7S1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol><symbol viewBox="0 0 24 24" id="i-compare"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="11" cy="18" r="3"/><path d="M9 6.2l6 .6m-8 2.1 2.7 6.2m7-5.5L13 15.5"/></symbol><symbol viewBox="0 0 24 24" id="i-arm"><path d="M3 21h12M6 21v-3a3 3 0 0 1 6 0v3M7.4 15.4 4.3 8.7M11.5 15.7l-3.6-9M8 4.2l8-1.1M8 7.3l8-1.2m2 1.4v4.1M16 15v-2l2-1.5 2 1.5v2"/><circle cx="5.5" cy="6" r="2.7"/><circle cx="18" cy="5" r="2.5"/></symbol><symbol viewBox="0 0 24 24" id="i-flare"><path stroke="none" fill="currentColor" d="M12 0C13.9 9.6 14.4 10.1 24 12C14.4 13.9 13.9 14.4 12 24C10.1 14.4 9.6 13.9 0 12C9.6 10.1 10.1 9.6 12 0Z"/></symbol></defs></svg>
+<a class="skip" href="#method">Skip to the method</a>
+<header class="sitebar">
+ <div class="wrap navrow">
+ <a class="wordmark" aria-label="MIRAI home" href="#overview"><img src="assets/mirai.svg" width="48" height="48" alt="">MIRAI</a>
+ <nav id="nav" aria-label="Page sections">
+ <a href="#overview" aria-current="location">Overview</a><a href="#method">Method</a><a href="#demos">Demos</a><a href="#results">Results</a>
+ </nav>
+ <div class="navright">
+  <button class="mode-switch" id="theme-toggle" type="button" role="switch" aria-label="Light mode" aria-checked="false" title="Switch to light mode">
+   <svg viewBox="0 0 24 24" class="icon day-icon" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 1.5v2.6m0 15.8v2.6M1.5 12h2.6m15.8 0h2.6M4.55 4.55l1.85 1.86m11.2 11.2 1.85 1.84m0-14.9L17.6 6.4M6.4 17.6l-1.85 1.85"/></svg>
+   <svg viewBox="0 0 24 24" class="icon night-icon" aria-hidden="true"><path d="M20.9 14.4a9.38 9.38 0 1 1-11.3-11.3 7.72 7.72 0 0 0 11.3 11.3Z"/></svg>
+  </button>
+  <button class="btn quiet cite" type="button" data-cite aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>Cite</button><button class="round only-mobile" aria-controls="nav" aria-expanded="false" aria-label="Show navigation" id="toggle-nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
+ </div>
+</header>
+<main>
+ <section id="overview" aria-labelledby="page-title">
+  <div class="wrap hero">
+   <figure class="hero-art">
+    <!-- PiPER and AGX gripper meshes from github.com/agilexrobotics/agx_arm_urdf. See assets/AgileX-MIT.txt. -->
+    <div class="hero-media" role="img" aria-label="As Doctor Strange meditates, three green paths fan out together from the PiPER arm. One turns gold as soon as all three reach their endpoints. The robot follows it to grasp the apple, lift it and set it back down.">
+     <video class="hero-film" id="film-night" data-variant="night" aria-hidden="true" width="1120" height="896" preload="none" muted playsinline loop disablepictureinpicture></video>
+     <video class="hero-film" id="film-day" data-variant="day" aria-hidden="true" width="1120" height="896" preload="none" muted playsinline loop disablepictureinpicture></video>
+     <noscript><img src="assets/piper-futures.webp" width="2100" height="1680" alt="PiPER lifting the apple."></noscript>
+     <canvas id="sparks" aria-hidden="true"></canvas>
+    </div>
+    <div class="sequence-controls" hidden>
+     <button type="button" id="sequence-toggle" aria-label="Pause animation" title="Pause animation">
+      <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+      <svg class="play-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" pathLength="1"/></svg>
+     </button>
+     <span id="hero-phase" aria-hidden="true">Imagining three futures</span>
+    </div>
+    <figcaption class="film-credit">
+     <span>Doctor Strange in <cite>Avengers: Infinity War</cite> (Marvel&nbsp;Studios,&nbsp;2018).</span>
+     <span>Film still adapted for noncommercial research.</span>
+    </figcaption>
+   </figure>
+   <div class="hero-copy">
+    <div class="eyebrow hero-kicker"><span class="sigil"><svg class="icon" aria-hidden="true"><use href="#i-flare"/></svg></span>World-Action Models</div>
+    <h1 id="page-title">Think Like<br><em>Doctor Strange</em></h1>
+    <p class="lede"><strong>MIRAI</strong> imagines several futures before a robot moves. Each suggests an action. MIRAI picks the one closest to the others.</p>
+    <div class="cta">
+     <a class="btn primary" href="#demos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Watch demos</a>
+     <a class="btn quiet" href="assets/MIRAI.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Read paper</a>
+     <!-- GitHub mark from https://github.com/primer/octicons/blob/main/icons/mark-github-24.svg (assets/Octicons-LICENSE.txt). -->
+     <button type="button" class="release" disabled>
+      <img class="github-mark" src="assets/github.svg" alt="" width="26" height="26">
+      <span>GitHub<small>Coming soon</small></span>
+     </button>
+     <!-- Hugging Face mark from https://github.com/huggingface/transformers.js-examples/blob/main/attention-visualization/public/hf-logo.svg. -->
+     <button type="button" class="release" disabled>
+      <img class="hf-mark" src="assets/huggingface.svg" alt="" width="30" height="30">
+      <span>Hugging Face<small>Coming soon</small></span>
+     </button>
+    </div>
+   </div>
+  </div>
+  <div class="wrap author-band">
+   <div class="fine-line" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-flare"/></svg></div>
+   <div class="authors" aria-label="Authors"><span>Jiayi Zhou<sup>1</sup></span> <span>Zuntao Liu<sup>1</sup></span> <span>Xiuying Wang<sup>2</sup></span> <span>Sifeng Shang<sup>1</sup></span> <span>Chenyu Lin<sup>1</sup></span> <span>Kaiyang Zhou<sup>1</sup></span></div>
+   <div class="schools"><span><sup>1</sup>Hong Kong Baptist University</span><span><sup>2</sup>Beijing University of Posts and Telecommunications</span></div>
+  </div>
+ </section>
+ <section class="section wrap" id="method" aria-labelledby="method-title">
+  <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-flare"/></svg>The idea</div>
+  <h2 id="method-title">Many futures, <em>one action.</em></h2>
+  <p class="section-intro">What if a robot trusts a single prediction and misses the bowl? Like Doctor Strange, MIRAI looks ahead at several possible outcomes before deciding how to act.</p>
+  <div class="walk">
+   <div class="walk-left">
+    <div class="steps" aria-label="How MIRAI works">
+     <div class="step active"><button class="step-link" type="button" aria-controls="phase-0" id="s0" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span>Imagine several futures</span><span class="mini-mark" aria-hidden="true"></span></button><p>From one camera view and one instruction, MIRAI predicts several outcomes. In two, the cereal lands in the bowl. In one, it spills.</p></div>
+<div class="step"><button class="step-link" type="button" aria-controls="phase-1" id="s1" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg><span>Compare the actions</span><span class="mini-mark" aria-hidden="true"></span></button><p hidden>Each future suggests a different motion. MIRAI measures how far each motion is from every other one and picks the motion with the smallest total distance.</p></div>
+<div class="step"><button class="step-link" type="button" aria-controls="phase-2" id="s2" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-arm"/></svg><span>Make one move</span><span class="mini-mark" aria-hidden="true"></span></button><p hidden>The robot controller uses the chosen motion and its matching future to generate a short sequence of commands.</p></div>
+    </div>
+   </div>
+   <div class="walk-demo">
+    <div id="phase-0" class="phase" role="region" aria-labelledby="s0">
+     <p class="demohead"><span>“Pour cereal into a bowl.”</span></p>
+     <div class="imagine">
+      <figure class="start"><img loading="lazy" src="assets/method/observation.webp" alt="The robot holds a blue cup of cereal near an empty red bowl."><figcaption>Current view</figcaption></figure>
+      <svg class="branches" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 110 300"><path d="M0 150 C55 150 55 50 110 50M0 150H110M0 150C55 150 55 250 110 250"/><path class="beam" d="M0 150 C55 150 55 50 110 50M0 150H110M0 150C55 150 55 250 110 250"/></svg>
+      <div class="predictions"><figure><img src="assets/method/future_blue.webp" loading="lazy" alt="Predicted outcome. In the bowl"><figcaption>In the bowl</figcaption></figure><figure><img src="assets/method/future_red.webp" loading="lazy" alt="Predicted outcome. Spill"><figcaption>Spill</figcaption></figure><figure><img src="assets/method/future_teal.webp" loading="lazy" alt="Predicted outcome. In the bowl"><figcaption>In the bowl</figcaption></figure></div>
+     </div>
+     <div class="micro">Three possible futures from the paper</div>
+    </div>
+    <div id="phase-1" class="phase" role="region" aria-labelledby="s1" hidden>
+     <div class="plothead"><div><span class="micro">Interactive example</span><h3>Which action fits the group?</h3></div><button class="round" id="reset" title="Reset actions" aria-label="Reset actions"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button></div>
+     <div id="model"><svg id="rays" viewBox="0 0 500 260" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+     <div class="plot-info" aria-live="polite" id="winner"></div>
+     <p class="hint">Drag a point or focus it and use the arrow keys. Each point stands for one possible action in this 2D example.</p>
+    </div>
+    <div id="phase-2" class="phase" role="region" aria-labelledby="s2" hidden>
+     <p class="demohead">The real robot’s turn</p>
+     <video id="execution" src="assets/video/pour.mp4" poster="assets/video/pour.webp" preload="none" controls playsinline muted loop aria-label="The real robot pours cereal and places the bowl on a plate."></video>
+     <div class="micro">Successful trial · 3× speed</div>
+    </div>
+   </div>
+  </div>
+  <details class="deep"><summary><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Inside the model</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+   <div class="details-inner">
+    <div><h3>Learning from video</h3><p>MIRAI first learns from around 1,400 hours of video without action labels. One model predicts what the scene might look like next. Another infers the motion between two views. Both use the same compact representation of the scene.</p></div>
+    <button class="diagram" data-img="training" aria-label="Expand the training diagram"><img src="assets/method/training.png" loading="lazy" alt="Two stages of training with a shared video encoder and frozen inverse dynamics model in the second stage."><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+    <div><h3>Choosing at test time</h3><p>For each predicted future, the inverse dynamics model produces a vector called a latent action. MIRAI computes the Euclidean distance between every pair of vectors.</p><p>Minimum Bayes risk decoding selects the vector with the smallest sum of distances. This choice is called the <em>medoid</em>. The controller receives that vector and its matching future.</p></div>
+    <button class="diagram" data-img="inference" aria-label="Expand the action selection diagram"><img src="assets/method/inference.png" loading="lazy" alt="The world model samples futures. The inverse dynamics model converts them into latent actions for minimum Bayes risk decoding."><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+   </div>
+  </details>
+ </section>
+ <section class="section demos-bg" id="demos" aria-labelledby="demo-title">
+  <div class="wrap">
+   <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-flare"/></svg>Real-world demos</div>
+   <h2 id="demo-title">MIRAI <em>in motion.</em></h2>
+   <p class="section-intro">An AgileX PiPER arm tackled six household tasks. Each clip shows a successful trial at <strong>3× speed</strong>. Each success rate comes from 20 trials.</p>
+   <div class="demo-toolbar">
+    <div class="switcher" aria-label="Filter demonstrations"><button type="button" data-filter="all" aria-pressed="true">All tasks</button><button type="button" data-filter="cleanup" aria-pressed="false">Table cleanup</button><button type="button" data-filter="breakfast" aria-pressed="false">Breakfast</button></div>
+    <button type="button" class="text-control" id="motion"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause all</span></button>
+   </div>
+   <div class="demo-grid">
+    <article data-group="cleanup" class="clip">
+     <button type="button" class="movie" data-task="apple" aria-label="Watch pick up the apple in a larger player" aria-haspopup="dialog" data-description="Put the apple into the basket.">
+      <video preload="none" playsinline muted loop poster="assets/video/apple.webp" src="assets/video/apple.mp4" aria-hidden="true"></video><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+     </button>
+     <div class="caption"><h3>Pick up the apple</h3><span>100%</span></div>
+    </article>
+<article data-group="cleanup" class="clip">
+     <button type="button" class="movie" data-task="wipe" aria-label="Watch wipe the table in a larger player" aria-haspopup="dialog" data-description="Use the cloth to wipe the coffee stain off the table.">
+      <video preload="none" playsinline muted loop poster="assets/video/wipe.webp" src="assets/video/wipe.mp4" aria-hidden="true"></video><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+     </button>
+     <div class="caption"><h3>Wipe the table</h3><span>90%</span></div>
+    </article>
+<article data-group="cleanup" class="clip">
+     <button type="button" class="movie" data-task="stack" aria-label="Watch stack the cups in a larger player" aria-haspopup="dialog" data-description="Place one blue cup on top of the other.">
+      <video preload="none" playsinline muted loop poster="assets/video/stack.webp" src="assets/video/stack.mp4" aria-hidden="true"></video><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+     </button>
+     <div class="caption"><h3>Stack the cups</h3><span>85%</span></div>
+    </article>
+<article data-group="breakfast" class="clip">
+     <button type="button" class="movie" data-task="pour" aria-label="Watch pour cereal in a larger player" aria-haspopup="dialog" data-description="Pour cereal into the bowl and set it on the plate.">
+      <video preload="none" playsinline muted loop poster="assets/video/pour.webp" src="assets/video/pour.mp4" aria-hidden="true"></video><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+     </button>
+     <div class="caption"><h3>Pour cereal</h3><span>90%</span></div>
+    </article>
+<article data-group="breakfast" class="clip">
+     <button type="button" class="movie" data-task="drawer" aria-label="Watch open the drawer in a larger player" aria-haspopup="dialog" data-description="Open the drawer, take out the chocolate and put it on the plate.">
+      <video preload="none" playsinline muted loop poster="assets/video/drawer.webp" src="assets/video/drawer.mp4" aria-hidden="true"></video><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+     </button>
+     <div class="caption"><h3>Open the drawer</h3><span>70%</span></div>
+    </article>
+<article data-group="breakfast" class="clip">
+     <button type="button" class="movie" data-task="spoon" aria-label="Watch place the spoon in a larger player" aria-haspopup="dialog" data-description="Take the spoon from the cup, place it in the bowl and move the bowl to the center.">
+      <video preload="none" playsinline muted loop poster="assets/video/spoon.webp" src="assets/video/spoon.mp4" aria-hidden="true"></video><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+     </button>
+     <div class="caption"><h3>Place the spoon</h3><span>75%</span></div>
+    </article>
+   </div>
+  </div>
+ </section>
+ <section class="section wrap" id="results" aria-labelledby="result-title">
+  <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-flare"/></svg>Results</div>
+  <div class="result-head"><h2 id="result-title">What changes <em>in practice?</em></h2>
+   <div class="switcher" aria-label="Evaluation"><button type="button" data-benchmark="0" aria-pressed="true">CALVIN</button><button type="button" data-benchmark="1" aria-pressed="false">LIBERO</button><button type="button" data-benchmark="2" aria-pressed="false">Real robot</button></div>
+  </div>
+  <div id="result-content"></div>
+ </section>
+ <section id="paper" class="paper">
+  <div class="wrap paperrow">
+   <div>
+   <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-flare"/></svg>Under review</div>
+   <h2>Think Like Doctor Strange</h2>
+   <p>Marginalizing over Imagined Futures in Latent World-Action Models</p>
+   </div>
+   <div class="cta"><a class="btn quiet" href="assets/MIRAI.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Read paper</a><button class="btn quiet cite" type="button" data-cite aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>Cite</button></div>
+  </div>
+ </section>
+</main>
+<footer class="wrap footer"><a class="wordmark" aria-label="MIRAI home" href="#overview"><img src="assets/mirai.svg" width="48" height="48" alt="">MIRAI</a><span>Hong Kong Baptist University &amp; Beijing University of Posts and Telecommunications</span><a class="text-control" href="#overview">Back to top</a></footer>
+<dialog id="modal" aria-labelledby="dialog-title"><div class="dialog-titlebar"><h3 id="dialog-title"></h3><button type="button" id="close-modal" aria-label="Close dialog" class="round"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div id="dialog-body"></div></dialog>
+<template id="cite-template">
+ <div class="citation">
+  <p>Think Like Doctor Strange: Marginalizing over Imagined Futures in Latent World-Action Models</p>
+  <pre id="citation-text">@misc{zhou2026thinklikedoctorstrange,
+<span>  title = {Think Like Doctor Strange: Marginalizing over Imagined Futures in Latent World-Action Models},</span>
+<span>  author = {Jiayi Zhou and Zuntao Liu and Xiuying Wang and Sifeng Shang and Chenyu Lin and Kaiyang Zhou},</span>
+  year = {2026},
+  eprint = {2612.16972},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+<span>  url = {https://arxiv.org/abs/2612.16972},</span>
+}</pre>
+  <div class="cta citation-actions">
+   <button type="button" class="btn primary" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy BibTeX</button>
+   <a class="text-control" href="https://arxiv.org/abs/2612.16972" target="_blank" rel="noopener">arXiv:2612.16972<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+ </div>
+</template>
+</body>
+</html>
